@@ -1787,6 +1787,13 @@ textarea {
 .section-hero .shape-container {
   position: relative;
   z-index: 2;
+  padding-bottom: 8rem;
+}
+
+@media (min-width: 992px) {
+  .section-hero .shape-container {
+    padding-bottom: 10rem;
+  }
 }
 
 .section-hero::before {
@@ -1804,6 +1811,37 @@ textarea {
   );
   z-index: 1;
   pointer-events: none;
+}
+
+/* 首页大图底部：点赞 + 统计整体沉到箭头上方，与上方身份区（头像/站名/slogan）拉开，中间留白 */
+
+.hero-meta {
+  position: absolute;
+  left: 50%;
+  bottom: 104px;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  padding: 0 1rem;
+  transform: translateX(-50%);
+}
+
+.hero-meta .hero-like {
+  margin-top: 0;
+}
+
+.hero-meta .hero-stats {
+  margin: 0;
+}
+
+@media screen and (max-width: 768px) {
+  .hero-meta {
+    bottom: 80px;
+    gap: 0.9rem;
+  }
 }
 
 /* 首页大图底部的下滑箭头：CSS 画的人字形，缓慢上下浮动，点击滚到文章列表 */
@@ -2093,42 +2131,33 @@ main > .section-hero:not([style*="100vh"]) {
     margin-right: auto;
     letter-spacing: 0.25em;
   }
-  .hero-intro .hero-stats {
+  .hero-meta .hero-stats {
     flex-wrap: nowrap;
     gap: 0;
   }
-  .hero-intro .hero-stats li {
+  .hero-meta .hero-stats li {
     padding: 0 1.4rem;
     border-left: 1px solid rgba(255, 255, 255, 0.28);
   }
-  .hero-intro .hero-stats li:first-child {
+  .hero-meta .hero-stats li:first-child {
     border-left: 0;
   }
 }
 
-/* 首页大图的文字节奏（桌面与手机通用）：同组紧、分组松。
-   头像→站名约 28px，站名→题句约 22px（同一组），题句→点赞约 43px（两组之间），点赞→统计约 24px（可见间距） */
+/* 首页大图的文字节奏：身份区（头像/站名/题句）自成一组居中，点赞 + 统计沉底在箭头之上 */
 
 .hero-intro .index-avatar-container {
   margin-bottom: 1.5rem;
 }
 
 .hero-intro h1 {
-  margin-bottom: 0.75rem;
+  margin-bottom: 1.1rem;
   line-height: 1.2;
 }
 
 .hero-intro .lead {
   margin: 0 auto;
   line-height: 1.5;
-}
-
-.hero-intro .hero-like {
-  margin-top: 2.4rem;
-}
-
-.hero-intro .hero-stats {
-  margin-top: 1.25rem;
 }
 
 /* ================================================
